@@ -50,3 +50,12 @@ to AI energy infrastructure and human–AI team management:
 [odinfinnson.com/library](https://odinfinnson.com/library)
 
 *Theorize → prove → build. The shop is also the lab.*
+
+## Ownership
+
+Copyright © 2026 **Alpha 2 Omega AI Systems** (David Hansen). The code is
+published for learning — read it, run it, check our work. The hybrid
+constructs (the Gate, the Stationary Check, the Option Spread) are the
+company's original work, the computational companion to the paper
+*The Tree in the Sphere: A Field Theory of Human–AI Hybrid Interaction*.
+Terms in `LICENSE`.

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+# Companion code to the Schrödinger Series — see LICENSE.
 """The Schrödinger equation, in code — the Library of Awesome's lab bench.
 
 Part 3 of the series ("What Psi Means") says: |psi|^2 is the probability of

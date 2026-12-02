@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+# Companion code to the Schrödinger Series — see LICENSE.
 """The same ideas on a real quantum computer — Qiskit circuits.
 
 Runs today on the local Aer simulator. When the IBM Quantum API key lands

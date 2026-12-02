@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+# Companion code to the Schrödinger Series — see LICENSE.
 """Tests — every claim the lectures make, asserted in code."""
 import unittest
 

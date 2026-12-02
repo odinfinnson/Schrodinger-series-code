@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+# Companion code to the Schrödinger Series — see LICENSE.
 """Our theory, in code — the human-AI hybrid constructs from the series.
 
 The lectures state them; this module makes them testable objects.

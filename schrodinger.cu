@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+// Companion code to the Schrödinger Series — see LICENSE.
 // schrodinger.cu — the Schrödinger equation on the GPU (CUDA / free NVIDIA developer tools).
 //
 // The CUDA twin of schrodinger.py — same grid, same finite-difference

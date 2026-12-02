@@ -1,0 +1,24 @@
+Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+
+This repository is the companion code to the Schrödinger Series lectures
+published by Alpha 2 Omega AI Systems at odinfinnson.com.
+
+You may read this code and run it for your own learning, alongside the
+lectures it belongs to. That is what it is published for.
+
+You may NOT, without written permission from Alpha 2 Omega AI Systems:
+  * redistribute this code, in whole or in part, as your own work;
+  * use it, or the constructs it implements, in a commercial product
+    or service;
+  * remove or alter the copyright notices.
+
+The hybrid constructs implemented here — the Gate, the Stationary Check,
+and the Option Spread — are original works of Alpha 2 Omega AI Systems,
+developed as the computational companion to "The Tree in the Sphere:
+A Field Theory of Human–AI Hybrid Interaction."
+
+The physics is everyone's, as it should be: the Schrödinger equation,
+the Born rule, and the Deutsch–Jozsa algorithm belong to the published
+record (Schrödinger, 1926; Born, 1926; Deutsch & Jozsa, 1992) and are
+credited in each lecture. This licence covers our code and our
+constructs — not nature.
