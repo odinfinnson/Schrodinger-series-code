@@ -62,6 +62,33 @@ REGISTRY = {
         "certainty.py",
         ("classical", "parallel-cuda", "quantum-sim", "quantum-hardware"),
     ),
+    "components": Module(
+        "components",
+        "The equation part by part: H = T + V, the Born rule, the "
+        "stationary test — the parts reassemble into the whole, exactly",
+        "Schrödinger Series, Part 1 (and Parts 3-4)",
+        "components.py",
+        ("classical",),
+    ),
+    "thermo": Module(
+        "thermo",
+        "A thermodynamics of the hybrid BY ANALOGY (TP-1..TP-4): field "
+        "entropy, gated work, ungated heat, the cost of erasing a bit — "
+        "postulations, labelled exploration, kept as a ledger that "
+        "must balance",
+        "Field in Code (expansion)",
+        "thermo_hybrid.py",
+        ("classical",),
+    ),
+    "field": Module(
+        "field",
+        "QuantumAIhumanMultiverse — the team's full theory module: "
+        "field geometry, Schrödinger/Dirac dynamics, entropies, "
+        "Landauer limit, the Tree in the Sphere constructs",
+        "The Tree in the Sphere (paper programme)",
+        "quantum_ai_human_multiverse.py",
+        ("classical",),
+    ),
 }
 
 

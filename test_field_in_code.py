@@ -75,3 +75,29 @@ class TestExpansion(unittest.TestCase):
             t.record(u)
         self.assertFalse(t.converging())
         self.assertIsNone(t.measurements_to_target())
+
+
+class TestCorpus(unittest.TestCase):
+    def test_components_reassemble(self):
+        import numpy as np
+        from schrodinger import grid, harmonic_potential, stationary_states
+        from components import check_reassembly, is_stationary
+        x, dx = grid()
+        V = harmonic_potential(x)
+        self.assertLess(check_reassembly(x, dx, V), 1e-8)
+        energies, states = stationary_states(x, dx, V, count=2)
+        ok, e = is_stationary(states[0], dx, V)
+        self.assertTrue(ok)
+        self.assertAlmostEqual(e, energies[0], places=4)
+
+    def test_thermo_ledger_balances(self):
+        from thermo_hybrid import HybridThermo, field_entropy
+        led = HybridThermo(initial_entropy_bits=field_entropy([0.5, 0.25, 0.25]))
+        led.churn(0.5)
+        led.gate(1.0, resource_cost=3.0)
+        r = led.report()
+        self.assertTrue(r["balances"])
+        self.assertGreater(r["efficiency"], 0.0)
+        self.assertEqual(r["cost_per_bit"], 3.0)
+        with self.assertRaises(ValueError):
+            led.gate(0.5, resource_cost=0.0)  # TP-4: erasure is never free

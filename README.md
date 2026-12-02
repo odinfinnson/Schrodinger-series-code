@@ -51,6 +51,19 @@ to AI energy infrastructure and human–AI team management:
 
 *Theorize → prove → build. The shop is also the lab.*
 
+## The corpus
+
+* `FORMULAS.md` — **the elegant series of sets**: Set A, the physics
+  (each formula, its origin, its code); Set B, our hybrid postulations
+  (each labelled exploration, each with the measurement that tests it).
+* `components.py` — the equation part by part (Part 1 as code).
+* `quantum_ai_human_multiverse.py` — the team's full theory module,
+  contributed whole: field geometry, Schrödinger/Dirac dynamics,
+  entropies, the Landauer limit (its own 31-test suite rides with it).
+* `thermo_hybrid.py` — the hybrid's analogous thermodynamics (TP-1..4),
+  kept as a ledger that must balance.
+* `modules.py` — the registry: every module behind one standard plug.
+
 ## Ownership
 
 Copyright © 2026 **Alpha 2 Omega AI Systems** (David Hansen). The code is
