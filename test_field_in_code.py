@@ -47,3 +47,31 @@ class TestStationary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestExpansion(unittest.TestCase):
+    def test_registry_is_the_door(self):
+        from modules import get_module, module_names
+        for name in ("schrodinger", "gate", "stationary", "circuits", "certainty"):
+            self.assertIn(name, module_names())
+        self.assertEqual(get_module("gate").code, "hybrid.py")
+        with self.assertRaises(KeyError):
+            get_module("unregistered")
+
+    def test_trend_toward_certainty(self):
+        from certainty import CertaintyTrend
+        t = CertaintyTrend()
+        for u in (2.0, 1.6, 1.2, 0.8, 0.4):
+            t.record(u)
+        r = t.report()
+        self.assertTrue(r["converging"])
+        self.assertFalse(r["settled"])
+        self.assertIsNotNone(r["measurements_to_target"])
+
+    def test_flat_system_is_honest(self):
+        from certainty import CertaintyTrend
+        t = CertaintyTrend()
+        for u in (1.0, 1.0, 1.0):
+            t.record(u)
+        self.assertFalse(t.converging())
+        self.assertIsNone(t.measurements_to_target())

@@ -1,0 +1,75 @@
+# Copyright (c) 2026 Alpha 2 Omega AI Systems (David Hansen). All rights reserved.
+# Companion code to the Schrödinger Series — see LICENSE.
+"""modules.py — the turning points.
+
+Every formula the lectures teach becomes a module behind one standard
+plug: name, the claim it codifies, the lecture it belongs to, and where
+its code lives. New modules register here and everything else — the
+lectures, the dashboard, the circuits, an AI seat, a human at the gate —
+reaches them through this one door. That is what makes the bench
+scalable: a new theory is a new module, not a new mess.
+"""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Module:
+    name: str          # the plug's name
+    claim: str         # the formula or theory it codifies
+    lecture: str       # where it is taught
+    code: str          # the file that runs it
+    backends: tuple    # which kinds of compute can run it
+
+
+REGISTRY = {
+    "schrodinger": Module(
+        "schrodinger",
+        "H psi = E psi, and psi evolves by the Schrödinger equation",
+        "Schrödinger Series, Parts 1-5",
+        "schrodinger.py / schrodinger.cu",
+        ("classical", "parallel-cuda"),
+    ),
+    "gate": Module(
+        "gate",
+        "A measurement collapses a spread of live options and meters "
+        "the uncertainty it removed; a gate that removes none is theatre",
+        "Schrödinger Series, Part 3 (our theory)",
+        "hybrid.py",
+        ("classical",),
+    ),
+    "stationary": Module(
+        "stationary",
+        "Done = readings hold steady over time; drifting is in transit",
+        "Schrödinger Series, Part 4 (our theory)",
+        "hybrid.py",
+        ("classical",),
+    ),
+    "circuits": Module(
+        "circuits",
+        "Superposition and quantum algorithms, run on simulators today "
+        "and on IBM Quantum hardware when the key exists",
+        "Schrödinger Series, Parts 2-3 (bench)",
+        "circuits.py",
+        ("quantum-sim", "quantum-hardware"),
+    ),
+    "certainty": Module(
+        "certainty",
+        "Repeated gated measurements drive a system's uncertainty down "
+        "over time — a trend toward certainty, whatever computer took "
+        "the readings",
+        "Field in Code (expansion)",
+        "certainty.py",
+        ("classical", "parallel-cuda", "quantum-sim", "quantum-hardware"),
+    ),
+}
+
+
+def get_module(name):
+    """The one door. Raises KeyError for an unregistered plug — by
+    design: an unregistered module does not exist to the system."""
+    return REGISTRY[name]
+
+
+def module_names():
+    return sorted(REGISTRY)
