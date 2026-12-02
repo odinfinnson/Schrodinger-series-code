@@ -37,3 +37,15 @@ No module without a lecture or a written theory behind it, and no
 claim in a lecture that the bench cannot run. Forward material —
 the future multiverse, the consciousness-of-AI thread — stays
 labelled as theory under examination, never as settled fact.
+
+## The Expansion Programme
+
+This repository is the bench of a deliberate lineage: Maxwell's
+equations, expanded by Einstein, expanded by Schrödinger and Dirac,
+carried by us into the energy of human–AI hybrid computation. The
+method is theirs, emulated: start from the predecessor's formalism,
+add the term the new realm requires (the human gate), hold
+correspondence where the predecessor holds, derive consequences and
+measure them, and publish the working. The hinge is Landauer's limit
+— physics already prices the erasure of a bit in joules. Programme
+document: `EXPANSION-PROGRAMME_v01.md` (team files).
