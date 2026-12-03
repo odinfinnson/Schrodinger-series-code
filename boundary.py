@@ -57,7 +57,22 @@ report style, never a bare boolean where a reason exists.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from hybrid import OptionSpread
+
+
+@dataclass(frozen=True)
+class SurpriseRecord:
+    """One recorded surprise. Frozen on purpose (WS-1 red team,
+    B-09): the record is history, and history is not editable —
+    assigning to a field raises FrozenInstanceError. The
+    classification is the one that stood when the surprise was
+    noted; later declarations never rewrite it."""
+
+    element: str
+    classification: str
+    note: str = ""
 
 
 class Boundary:
@@ -66,9 +81,14 @@ class Boundary:
 
     def __init__(self, name: str, inside, outside=()):
         # B8's first demand is the naming itself: an unnamed boundary
-        # cannot be constructed, let alone trusted.
-        assert isinstance(name, str) and name.strip(), \
-            "a boundary must be named (B8)"
+        # cannot be constructed, let alone trusted. Real raises, not
+        # asserts — an assert is stripped under `python -O`, and a
+        # guarantee that vanishes under an optimisation flag is not
+        # a guarantee (WS-1 red team, B-02).
+        if not isinstance(name, str):
+            raise TypeError("a boundary's name must be a string (B8)")
+        if not name.strip():
+            raise ValueError("a boundary must be named (B8)")
         # Names arrive as an iterable OF names. A bare string is one
         # name, not a collection of them — iterating it would declare
         # every character inside (WS-1 red team, B-03). Refuse it.
@@ -78,12 +98,19 @@ class Boundary:
         inside = list(dict.fromkeys(inside))
         outside = list(dict.fromkeys(outside))
         overlap = set(inside) & set(outside)
-        assert not overlap, \
-            f"declared both inside and outside: {sorted(overlap)}"
+        if overlap:
+            raise ValueError(
+                f"declared both inside and outside: {sorted(overlap)}")
         self.name = name
         self._inside = set(inside)
         self._outside = set(outside)
-        self.surprises: list[dict] = []
+        self._surprises: list[SurpriseRecord] = []
+
+    @property
+    def surprises(self) -> tuple[SurpriseRecord, ...]:
+        """The recorded surprises: an immutable tuple of frozen
+        records. Read all you like; rewrite nothing (B-09)."""
+        return tuple(self._surprises)
 
     # -- the declaration ------------------------------------------------
     def classify(self, element: str) -> str:
@@ -187,23 +214,24 @@ class Boundary:
         return restricted, report
 
     # -- B8's own test, kept as data -------------------------------------
-    def note_surprise(self, element: str, note: str = "") -> dict:
+    def note_surprise(self, element: str, note: str = "") -> SurpriseRecord:
         """Record a surprise and the element it arrived on, with the
         classification AS IT STANDS NOW. Later declarations do not
-        rewrite this record."""
-        record = {
-            "element": element,
-            "classification": self.classify(element),
-            "note": note,
-        }
-        self.surprises.append(record)
+        rewrite this record — and neither can anyone else: the
+        record is a frozen SurpriseRecord (B-09)."""
+        record = SurpriseRecord(
+            element=element,
+            classification=self.classify(element),
+            note=note,
+        )
+        self._surprises.append(record)
         return record
 
     def surprises_traced(self) -> int:
         """How many recorded surprises trace to the boundary — they
         arrived on an element that was outside it or never named."""
         return sum(1 for s in self.surprises
-                   if s["classification"] != "inside")
+                   if s.classification != "inside")
 
     def surprise_report(self) -> dict:
         total = len(self.surprises)

@@ -36,6 +36,20 @@ class TestGate(unittest.TestCase):
         result = Gate(spread).decide("only")
         self.assertTrue(result["theatre"])
 
+    def test_H03_a_gate_credits_its_removal_exactly_once(self):
+        # WS-1 red team, H-03: a second decide() re-committed the
+        # gate to a different option and credited the same removed
+        # bits a second time. A gate measures once — the second
+        # call raises and the first decision stands.
+        spread = OptionSpread(
+            ["ship it", "one more pass", "park it"], [0.5, 0.3, 0.2])
+        gate = Gate(spread)
+        first = gate.decide("ship it")
+        with self.assertRaises(RuntimeError):
+            gate.decide("park it")
+        self.assertEqual(gate.committed, "ship it")
+        self.assertEqual(round(gate.removed, 6), first["uncertainty_removed"])
+
 
 class TestStationary(unittest.TestCase):
     def test_flat_readings_are_done(self):

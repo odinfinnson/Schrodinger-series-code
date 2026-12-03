@@ -40,5 +40,17 @@ Theory of Human–AI Hybrid Interaction.*
 | B7 | The Cost of Erasure (TP-4) | Removing a bit of uncertainty costs real resource, never zero — the Landauer analogue | `thermo_hybrid.py` (cost_per_bit) | Resource spent per bit removed, across builds |
 | B8 | The Boundary | Every system lives inside a boundary; name it honestly and the state can be trusted — the hybrid's psi is defined only inside its named boundary | `boundary.py` (Boundary) | Whether a build's surprises trace to an unnamed boundary |
 
+**The composed model.** B1, B2, B3, B4 and B8 run as ONE system in
+`composed.py` (Expansion build S-03): an option field is prepared,
+a Boundary is declared for the run, two Gates decide in sequence
+across that one shared Boundary under the WS-2 coupling guarantees
+(one ledger; sequential crossings; no Boundary mutation mid-run; a
+failure leaves the Boundary known, logged, non-advanced; certainty
+never inherited between Gates; an abort path so a crashed crossing
+never leaves the Boundary locked), and the run's outputs feed the
+Stationary Check and a Certainty Trend. Its headline total is the
+sum of the successful crossings' METERED removals only — the G-04
+honesty rule, applied end to end.
+
 *Sets grow as the lectures do. A Set B row graduates — or is revised
 or struck — only by measurement, recorded in `LEARNING-LOG.md`.*

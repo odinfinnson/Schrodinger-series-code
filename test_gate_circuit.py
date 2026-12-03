@@ -84,6 +84,28 @@ class TestQuantumGate(unittest.TestCase):
         self.assertIsNone(decision["meter_recorded"])
         self.assertFalse(decision["meter_agrees"])
 
+    def test_G04_unmetered_headline_claims_no_removal(self):
+        # WS-1 red team, G-04: an unmetered gate's headline claimed
+        # the full 1.485475 bits removed with theatre False, while
+        # its own metered field read 0.0. The headline now credits
+        # only what the meter recorded — nothing — and flags
+        # theatre, in meter() and decide() alike.
+        unmetered = QuantumGate(DEMO_OPTIONS, DEMO_PROBABILITIES, metered=False)
+        report = unmetered.meter(shots=512, seed=7)
+        self.assertEqual(report["uncertainty_removed"], 0.0)
+        self.assertEqual(report["uncertainty_removed_metered"], 0.0)
+        self.assertTrue(report["theatre"])
+        decision = unmetered.decide(seed=3)
+        self.assertEqual(decision["uncertainty_removed"], 0.0)
+        self.assertTrue(decision["theatre"])
+
+    def test_G04_metered_headline_keeps_the_logged_numbers(self):
+        # The other half of G-04: a metered gate's ledger backs its
+        # headline, so the logged numbers stand untouched.
+        report = self.gate.meter(shots=256, seed=1)
+        self.assertEqual(report["uncertainty_removed"], 1.485475)
+        self.assertFalse(report["theatre"])
+
 
 if __name__ == "__main__":
     unittest.main()

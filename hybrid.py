@@ -43,7 +43,13 @@ class OptionSpread:
 
 
 class Gate:
-    """A measurement: collapse a spread to one committed option, metered."""
+    """A measurement: collapse a spread to one committed option, metered.
+
+    It measures ONCE: decide() credits the removal a single time,
+    at the first decision, and a second call raises rather than
+    re-deciding and crediting the same bits again (WS-1 red team,
+    H-03). For a new decision, build a new Gate on the spread as
+    it now stands."""
 
     def __init__(self, spread: OptionSpread):
         self.spread = spread
@@ -52,6 +58,11 @@ class Gate:
         self.removed: float | None = None
 
     def decide(self, option: str) -> dict:
+        if self.committed is not None:
+            raise RuntimeError(
+                f"gate already decided: {self.committed!r} "
+                f"(removed {round(self.removed, 6)} bits); "
+                "a gate measures once — build a new Gate for a new decision")
         assert option in self.spread.options, f"unknown option: {option}"
         after = 0.0  # one committed state carries no spread
         self.committed = option

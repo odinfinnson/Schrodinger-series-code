@@ -189,7 +189,11 @@ class QuantumGate:
         # set) instead of crashing on the index (WS-1 red team, G-08).
         noise_state = system_index >= len(self.options)
         committed = None if noise_state else self.options[system_index]
-        removed = self.before - 0.0  # one committed state carries no spread
+        # G-04 (WS-1 red team): the headline credits only what the
+        # meter recorded. An unmetered shot still commits the system,
+        # but no meter recorded the removal — the headline credits
+        # 0.0 and flags theatre, however wide the field was.
+        removed = (self.before - 0.0) if self.metered else 0.0
         return {
             "committed": committed,
             "noise_state": noise_state,
@@ -217,13 +221,22 @@ class QuantumGate:
                 agreed += n
         metered_distribution = [n / shots for n in meter_tally]
         before_metered = float(shannon_entropy(metered_distribution))
+        # G-04 (WS-1 red team): the headline reports only what the
+        # meter recorded. Metered, the ledger backs the headline —
+        # the exact field entropy, with the sampled readback carried
+        # in the *_metered fields. Unmetered, the ledger is blank:
+        # the headline removal is 0.0 and the gate is theatre,
+        # however wide the field was. A headline that claimed the
+        # field entropy for an unmetered gate would be claiming a
+        # removal no meter ever recorded.
+        headline_removed = self.before if self.metered else 0.0
         return {
             "uncertainty_before": round(self.before, 6),
             "uncertainty_before_metered": round(before_metered, 6),
             "uncertainty_after": 0.0,
-            "uncertainty_removed": round(self.before, 6),
+            "uncertainty_removed": round(headline_removed, 6),
             "uncertainty_removed_metered": round(before_metered, 6),
-            "theatre": self.before == 0.0,
+            "theatre": headline_removed == 0.0,
             "metered": self.metered,
             "meter_agreement": agreed / shots,
             "meter_counts": dict(zip(self.options, meter_tally)),

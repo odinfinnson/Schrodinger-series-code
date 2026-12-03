@@ -55,6 +55,17 @@ REGISTRY = {
         "boundary.py",
         ("classical",),
     ),
+    "composed": Module(
+        "composed",
+        "The hybrid model as one system: option fields gated in "
+        "sequence across one named boundary, every crossing on one "
+        "ledger, the certainty trend and the stationary check read "
+        "off the run — composed success only when every sub-gate's "
+        "log is present and clean",
+        "Schrödinger Series, Part 5 (our theory)",
+        "composed.py",
+        ("classical", "quantum-sim"),
+    ),
     "circuits": Module(
         "circuits",
         "Superposition and quantum algorithms, run on simulators today "
