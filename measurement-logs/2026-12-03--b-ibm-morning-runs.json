@@ -1,0 +1,419 @@
+{
+  "schema": "s05-gate-log/v1",
+  "scenario": "b-ibm-morning-runs",
+  "title": "The Dec 3 morning hardware runs as measurement subjects",
+  "kind": "hardware-replay",
+  "label": "REPLAY of recorded runs \u2014 no new measurement taken. Each step's removal is the plug-in entropy of its recorded counts (what its meter read back); the bridge's Miller\u2013Madow estimates ride in the bridge section, labelled.",
+  "source_of_record": "LEARNING-LOG.md rows 2026-12-03 (superposition hardware row, job dc8p80s4hfqc73citpe0; Deutsch\u2013Jozsa hardware row, job dc8phfviuias73adq0jg)",
+  "date_of_record": "2026-12-03",
+  "preserved_at": "2026-12-03",
+  "preserved_by": "measurement.py \u2014 S-05 phase 1 harness (Torque)",
+  "inputs": {
+    "superposition_counts": {
+      "0": 397,
+      "1": 627
+    },
+    "deutsch_jozsa_counts": {
+      "00": 2,
+      "01": 43,
+      "10": 24,
+      "11": 955
+    }
+  },
+  "bridge": {
+    "superposition_feed": {
+      "uncertainty_bits": 0.964001,
+      "uncertainty_bits_plugin": 0.963296,
+      "entropy_estimate": "miller-madow",
+      "probabilities": {
+        "0": 0.387695,
+        "1": 0.612305
+      },
+      "shots": 1024
+    },
+    "deutsch_jozsa_feed": {
+      "uncertainty_bits": 0.432529,
+      "uncertainty_bits_plugin": 0.430416,
+      "entropy_estimate": "miller-madow",
+      "probabilities": {
+        "00": 0.001953,
+        "01": 0.041992,
+        "10": 0.023438,
+        "11": 0.932617
+      },
+      "shots": 1024
+    },
+    "superposition_entropy": {
+      "plugin_bits": 0.963296,
+      "miller_madow_bits": 0.964001,
+      "correction": "Miller-Madow: plugin + (K-1)/(2N ln 2)",
+      "support": 2,
+      "shots": 1024
+    },
+    "deutsch_jozsa_entropy": {
+      "plugin_bits": 0.430416,
+      "miller_madow_bits": 0.432529,
+      "correction": "Miller-Madow: plugin + (K-1)/(2N ln 2)",
+      "support": 4,
+      "shots": 1024
+    }
+  },
+  "gate_ledger": [
+    {
+      "entry_id": "e8ef76b8e6d645189334ceabb3c9facb",
+      "gate_id": "superposition-marrakesh",
+      "boundary": "dec-3-morning-runs",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "dec-3-morning-runs",
+        "version": 0,
+        "inside": [
+          "0",
+          "00",
+          "01",
+          "1",
+          "10",
+          "11"
+        ],
+        "outside": []
+      },
+      "post_state": {
+        "boundary": "dec-3-morning-runs",
+        "version": 1,
+        "inside": [
+          "0",
+          "00",
+          "01",
+          "1",
+          "10",
+          "11"
+        ],
+        "outside": []
+      },
+      "committed": "1",
+      "status": "success",
+      "certainty_before": 0.963296,
+      "certainty_after": 0.0,
+      "certainty_delta": -0.963296,
+      "uncertainty_removed": 0.963296,
+      "cost": 0.963296,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    },
+    {
+      "entry_id": "907ef05638584e7e8b4408fd439c3def",
+      "gate_id": "deutsch-jozsa-kingston",
+      "boundary": "dec-3-morning-runs",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "dec-3-morning-runs",
+        "version": 1,
+        "inside": [
+          "0",
+          "00",
+          "01",
+          "1",
+          "10",
+          "11"
+        ],
+        "outside": []
+      },
+      "post_state": {
+        "boundary": "dec-3-morning-runs",
+        "version": 2,
+        "inside": [
+          "0",
+          "00",
+          "01",
+          "1",
+          "10",
+          "11"
+        ],
+        "outside": []
+      },
+      "committed": "11",
+      "status": "success",
+      "certainty_before": 0.430416,
+      "certainty_after": 0.0,
+      "certainty_delta": -0.430416,
+      "uncertainty_removed": 0.430416,
+      "cost": 0.430416,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    }
+  ],
+  "boundary_audit": {
+    "spreads": {
+      "superposition-marrakesh": {
+        "boundary": "dec-3-morning-runs",
+        "total": 2,
+        "inside": [
+          "0",
+          "1"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      },
+      "deutsch-jozsa-kingston": {
+        "boundary": "dec-3-morning-runs",
+        "total": 4,
+        "inside": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      }
+    },
+    "boundary": {
+      "name": "dec-3-morning-runs",
+      "inside": [
+        "0",
+        "00",
+        "01",
+        "1",
+        "10",
+        "11"
+      ],
+      "outside": [],
+      "inside_count": 6,
+      "outside_count": 0,
+      "surprises": 0,
+      "surprises_traced_to_boundary": 0
+    },
+    "surprises": {
+      "boundary": "dec-3-morning-runs",
+      "surprises": 0,
+      "traced_to_boundary": 0,
+      "fraction_traced": null
+    }
+  },
+  "stationary": {
+    "done": true,
+    "readings": [
+      0.0,
+      0.0
+    ]
+  },
+  "certainty_trend": {
+    "readings": 4,
+    "current_bits": 0.0,
+    "slope_bits_per_measurement": -0.461155,
+    "converging": true,
+    "settled": true,
+    "measurements_to_target": 0
+  },
+  "metered_removals": {
+    "superposition-marrakesh": 0.963296,
+    "deutsch-jozsa-kingston": 0.430416
+  },
+  "total_uncertainty_removed": 1.393712,
+  "composed_success": true,
+  "composed_report": {
+    "boundary": "dec-3-morning-runs",
+    "boundary_version": 2,
+    "crossings": [
+      {
+        "entry_id": "e8ef76b8e6d645189334ceabb3c9facb",
+        "gate_id": "superposition-marrakesh",
+        "boundary": "dec-3-morning-runs",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "dec-3-morning-runs",
+          "version": 0,
+          "inside": [
+            "0",
+            "00",
+            "01",
+            "1",
+            "10",
+            "11"
+          ],
+          "outside": []
+        },
+        "post_state": {
+          "boundary": "dec-3-morning-runs",
+          "version": 1,
+          "inside": [
+            "0",
+            "00",
+            "01",
+            "1",
+            "10",
+            "11"
+          ],
+          "outside": []
+        },
+        "committed": "1",
+        "status": "success",
+        "certainty_before": 0.963296,
+        "certainty_after": 0.0,
+        "certainty_delta": -0.963296,
+        "uncertainty_removed": 0.963296,
+        "cost": 0.963296,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      },
+      {
+        "entry_id": "907ef05638584e7e8b4408fd439c3def",
+        "gate_id": "deutsch-jozsa-kingston",
+        "boundary": "dec-3-morning-runs",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "dec-3-morning-runs",
+          "version": 1,
+          "inside": [
+            "0",
+            "00",
+            "01",
+            "1",
+            "10",
+            "11"
+          ],
+          "outside": []
+        },
+        "post_state": {
+          "boundary": "dec-3-morning-runs",
+          "version": 2,
+          "inside": [
+            "0",
+            "00",
+            "01",
+            "1",
+            "10",
+            "11"
+          ],
+          "outside": []
+        },
+        "committed": "11",
+        "status": "success",
+        "certainty_before": 0.430416,
+        "certainty_after": 0.0,
+        "certainty_delta": -0.430416,
+        "uncertainty_removed": 0.430416,
+        "cost": 0.430416,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      }
+    ],
+    "failures": [],
+    "missing_gates": [],
+    "boundary_audit": {
+      "spreads": {
+        "superposition-marrakesh": {
+          "boundary": "dec-3-morning-runs",
+          "total": 2,
+          "inside": [
+            "0",
+            "1"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        },
+        "deutsch-jozsa-kingston": {
+          "boundary": "dec-3-morning-runs",
+          "total": 4,
+          "inside": [
+            "00",
+            "01",
+            "10",
+            "11"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        }
+      },
+      "boundary": {
+        "name": "dec-3-morning-runs",
+        "inside": [
+          "0",
+          "00",
+          "01",
+          "1",
+          "10",
+          "11"
+        ],
+        "outside": [],
+        "inside_count": 6,
+        "outside_count": 0,
+        "surprises": 0,
+        "surprises_traced_to_boundary": 0
+      },
+      "surprises": {
+        "boundary": "dec-3-morning-runs",
+        "surprises": 0,
+        "traced_to_boundary": 0,
+        "fraction_traced": null
+      }
+    },
+    "total_uncertainty_removed": 1.393712,
+    "total_cost": 1.393712,
+    "certainty_trend": {
+      "readings": 4,
+      "current_bits": 0.0,
+      "slope_bits_per_measurement": -0.461155,
+      "converging": true,
+      "settled": true,
+      "measurements_to_target": 0
+    },
+    "stationary": {
+      "done": true,
+      "readings": [
+        0.0,
+        0.0
+      ]
+    },
+    "success": true
+  },
+  "wall_clock_seconds": 0.000349,
+  "tp4": {
+    "local_run": {
+      "instrument": "thermo_hybrid.HybridThermo.cost_per_bit (TP-4)",
+      "resource": "wall-clock seconds on this VM \u2014 a proxy for compute time, NOT an energy measurement",
+      "wall_clock_seconds": 0.000349,
+      "bits_removed": 1.393712,
+      "energy_joules": "NOT MEASURED",
+      "cost_per_bit_wall_seconds": 0.00025
+    },
+    "scenario_receipts": {
+      "resource": "IBM Quantum runtime units (RU)",
+      "cost_per_job_ru": "NOT MEASURED",
+      "note": "the record carries only the morning aggregate \u2014 0.098465 RU across the three morning jobs (day total 0.144857 RU with the Gate job's 0.046392); no per-job split was recorded, so no per-job cost/bit is claimed",
+      "energy_joules": "NOT MEASURED"
+    }
+  }
+}

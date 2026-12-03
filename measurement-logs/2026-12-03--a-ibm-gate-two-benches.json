@@ -1,0 +1,519 @@
+{
+  "schema": "s05-gate-log/v1",
+  "scenario": "a-ibm-gate-two-benches",
+  "title": "The Gate claim, metered on two benches (hardware replay)",
+  "kind": "hardware-replay",
+  "label": "REPLAY of recorded runs \u2014 no new measurement taken. One claim on two benches: each step meters the same prepared field separately, so the composed total is two benches' removals of that field, not one gate removing it twice.",
+  "source_of_record": "LEARNING-LOG.md rows 2026-12-03 (Gate simulator row; Gate hardware row, job dc8r8gc4hfqc73cj0pkg)",
+  "date_of_record": "2026-12-03",
+  "preserved_at": "2026-12-03",
+  "preserved_by": "measurement.py \u2014 S-05 phase 1 harness (Torque)",
+  "inputs": {
+    "prepared_field": {
+      "options": [
+        "ship it",
+        "one more pass",
+        "park it"
+      ],
+      "probabilities": [
+        0.5,
+        0.3,
+        0.2
+      ]
+    },
+    "hardware_counts_named": {
+      "0000": 1972,
+      "0101": 1125,
+      "1010": 830,
+      "1111": 9
+    },
+    "hardware_noise_total_unrecorded_split": 160,
+    "counts_reconstruction": "the 160 noise shots are spread 13 each (+1 to the first four bitstrings in numeric order); every decoded figure is invariant to the split \u2014 all twelve are non-option states (counts_bridge, S-04)",
+    "simulator_meter_tally": {
+      "00": 2003,
+      "01": 1264,
+      "10": 829
+    }
+  },
+  "bridge": {
+    "decoded": {
+      "shots": 4096,
+      "probabilities": {
+        "0000": 0.481445,
+        "0001": 0.003418,
+        "0010": 0.003418,
+        "0011": 0.003418,
+        "0100": 0.003418,
+        "0101": 0.274658,
+        "0110": 0.003174,
+        "0111": 0.003174,
+        "1000": 0.003174,
+        "1001": 0.003174,
+        "1010": 0.202637,
+        "1011": 0.003174,
+        "1100": 0.003174,
+        "1101": 0.003174,
+        "1110": 0.003174,
+        "1111": 0.002197
+      },
+      "system_bits": [
+        0,
+        1
+      ],
+      "meter_bits": [
+        2,
+        3
+      ],
+      "n_options": 3,
+      "options": null,
+      "system_marginal": [
+        0.491211,
+        0.284424,
+        0.212402,
+        0.011963
+      ],
+      "meter_marginal": [
+        0.491699,
+        0.284424,
+        0.212158,
+        0.011719
+      ],
+      "option_readback": [
+        0.481445,
+        0.274658,
+        0.202637
+      ],
+      "option_probabilities": [
+        0.502165,
+        0.286478,
+        0.211357
+      ],
+      "option_state_shots": 3927,
+      "option_state_fidelity": 0.95874,
+      "meter_system_agreement": 0.960938,
+      "meter_agreement_on_option_system": 0.970348,
+      "noise_shots": 169,
+      "noise_states": {
+        "0001": 14,
+        "0010": 14,
+        "0011": 14,
+        "0100": 14,
+        "0110": 13,
+        "0111": 13,
+        "1000": 13,
+        "1001": 13,
+        "1011": 13,
+        "1100": 13,
+        "1101": 13,
+        "1110": 13,
+        "1111": 9
+      },
+      "readback_entropy": {
+        "plugin_bits": 1.828575,
+        "miller_madow_bits": 1.831216,
+        "correction": "Miller-Madow: plugin + (K-1)/(2N ln 2)",
+        "support": 16,
+        "shots": 4096
+      },
+      "option_field_entropy": {
+        "plugin_bits": 1.489614,
+        "miller_madow_bits": 1.489981,
+        "correction": "Miller-Madow: plugin + (K-1)/(2N ln 2), N = option-state shots",
+        "support": 3,
+        "shots": 3927
+      }
+    },
+    "tolerance_check": {
+      "verdict": "AGREE",
+      "within_hardware_noise": true,
+      "max_deviation": 0.025342,
+      "deviations": [
+        0.018555,
+        0.025342,
+        0.002637
+      ],
+      "option_state_fidelity": 0.95874,
+      "tolerance": 0.05,
+      "fidelity_floor": 0.95
+    },
+    "simulator_tally_entropy": {
+      "plugin_bits": 1.4946,
+      "miller_madow_bits": 1.494952,
+      "correction": "Miller-Madow: plugin + (K-1)/(2N ln 2)",
+      "support": 3,
+      "shots": 4096
+    },
+    "uncertainty_feed": {
+      "uncertainty_bits": 1.489981,
+      "uncertainty_bits_plugin": 1.489614,
+      "entropy_estimate": "miller-madow",
+      "option_probabilities": [
+        0.502165,
+        0.286478,
+        0.211357
+      ],
+      "option_readback": [
+        0.481445,
+        0.274658,
+        0.202637
+      ],
+      "option_state_fidelity": 0.95874,
+      "meter_system_agreement": 0.960938,
+      "noise_shots": 169,
+      "shots": 4096
+    }
+  },
+  "gate_ledger": [
+    {
+      "entry_id": "e005dce3c1e14d6b9311db0026e2fe35",
+      "gate_id": "gate-hardware-marrakesh",
+      "boundary": "dec-3-gate-claim",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "dec-3-gate-claim",
+        "version": 0,
+        "inside": [
+          "one more pass",
+          "park it",
+          "ship it"
+        ],
+        "outside": [
+          "a state naming no option"
+        ]
+      },
+      "post_state": {
+        "boundary": "dec-3-gate-claim",
+        "version": 1,
+        "inside": [
+          "one more pass",
+          "park it",
+          "ship it"
+        ],
+        "outside": [
+          "a state naming no option"
+        ]
+      },
+      "committed": "ship it",
+      "status": "success",
+      "certainty_before": 1.485475,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.485475,
+      "uncertainty_removed": 1.485475,
+      "cost": 1.485475,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    },
+    {
+      "entry_id": "3d2e8d86d17b4813b16b8b0d5647add3",
+      "gate_id": "gate-simulator-aer",
+      "boundary": "dec-3-gate-claim",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "dec-3-gate-claim",
+        "version": 1,
+        "inside": [
+          "one more pass",
+          "park it",
+          "ship it"
+        ],
+        "outside": [
+          "a state naming no option"
+        ]
+      },
+      "post_state": {
+        "boundary": "dec-3-gate-claim",
+        "version": 2,
+        "inside": [
+          "one more pass",
+          "park it",
+          "ship it"
+        ],
+        "outside": [
+          "a state naming no option"
+        ]
+      },
+      "committed": "ship it",
+      "status": "success",
+      "certainty_before": 1.485475,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.485475,
+      "uncertainty_removed": 1.485475,
+      "cost": 1.485475,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    }
+  ],
+  "boundary_audit": {
+    "spreads": {
+      "gate-hardware-marrakesh": {
+        "boundary": "dec-3-gate-claim",
+        "total": 3,
+        "inside": [
+          "ship it",
+          "one more pass",
+          "park it"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      },
+      "gate-simulator-aer": {
+        "boundary": "dec-3-gate-claim",
+        "total": 3,
+        "inside": [
+          "ship it",
+          "one more pass",
+          "park it"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      }
+    },
+    "boundary": {
+      "name": "dec-3-gate-claim",
+      "inside": [
+        "one more pass",
+        "park it",
+        "ship it"
+      ],
+      "outside": [
+        "a state naming no option"
+      ],
+      "inside_count": 3,
+      "outside_count": 1,
+      "surprises": 0,
+      "surprises_traced_to_boundary": 0
+    },
+    "surprises": {
+      "boundary": "dec-3-gate-claim",
+      "surprises": 0,
+      "traced_to_boundary": 0,
+      "fraction_traced": null
+    }
+  },
+  "stationary": {
+    "done": true,
+    "readings": [
+      1e-06,
+      1e-06
+    ]
+  },
+  "certainty_trend": {
+    "readings": 4,
+    "current_bits": 1e-06,
+    "slope_bits_per_measurement": -1.039832,
+    "converging": true,
+    "settled": true,
+    "measurements_to_target": 0
+  },
+  "metered_removals": {
+    "gate-hardware-marrakesh": 1.485475,
+    "gate-simulator-aer": 1.485475
+  },
+  "total_uncertainty_removed": 2.97095,
+  "composed_success": true,
+  "composed_report": {
+    "boundary": "dec-3-gate-claim",
+    "boundary_version": 2,
+    "crossings": [
+      {
+        "entry_id": "e005dce3c1e14d6b9311db0026e2fe35",
+        "gate_id": "gate-hardware-marrakesh",
+        "boundary": "dec-3-gate-claim",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "dec-3-gate-claim",
+          "version": 0,
+          "inside": [
+            "one more pass",
+            "park it",
+            "ship it"
+          ],
+          "outside": [
+            "a state naming no option"
+          ]
+        },
+        "post_state": {
+          "boundary": "dec-3-gate-claim",
+          "version": 1,
+          "inside": [
+            "one more pass",
+            "park it",
+            "ship it"
+          ],
+          "outside": [
+            "a state naming no option"
+          ]
+        },
+        "committed": "ship it",
+        "status": "success",
+        "certainty_before": 1.485475,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.485475,
+        "uncertainty_removed": 1.485475,
+        "cost": 1.485475,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      },
+      {
+        "entry_id": "3d2e8d86d17b4813b16b8b0d5647add3",
+        "gate_id": "gate-simulator-aer",
+        "boundary": "dec-3-gate-claim",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "dec-3-gate-claim",
+          "version": 1,
+          "inside": [
+            "one more pass",
+            "park it",
+            "ship it"
+          ],
+          "outside": [
+            "a state naming no option"
+          ]
+        },
+        "post_state": {
+          "boundary": "dec-3-gate-claim",
+          "version": 2,
+          "inside": [
+            "one more pass",
+            "park it",
+            "ship it"
+          ],
+          "outside": [
+            "a state naming no option"
+          ]
+        },
+        "committed": "ship it",
+        "status": "success",
+        "certainty_before": 1.485475,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.485475,
+        "uncertainty_removed": 1.485475,
+        "cost": 1.485475,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      }
+    ],
+    "failures": [],
+    "missing_gates": [],
+    "boundary_audit": {
+      "spreads": {
+        "gate-hardware-marrakesh": {
+          "boundary": "dec-3-gate-claim",
+          "total": 3,
+          "inside": [
+            "ship it",
+            "one more pass",
+            "park it"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        },
+        "gate-simulator-aer": {
+          "boundary": "dec-3-gate-claim",
+          "total": 3,
+          "inside": [
+            "ship it",
+            "one more pass",
+            "park it"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        }
+      },
+      "boundary": {
+        "name": "dec-3-gate-claim",
+        "inside": [
+          "one more pass",
+          "park it",
+          "ship it"
+        ],
+        "outside": [
+          "a state naming no option"
+        ],
+        "inside_count": 3,
+        "outside_count": 1,
+        "surprises": 0,
+        "surprises_traced_to_boundary": 0
+      },
+      "surprises": {
+        "boundary": "dec-3-gate-claim",
+        "surprises": 0,
+        "traced_to_boundary": 0,
+        "fraction_traced": null
+      }
+    },
+    "total_uncertainty_removed": 2.97095,
+    "total_cost": 2.97095,
+    "certainty_trend": {
+      "readings": 4,
+      "current_bits": 1e-06,
+      "slope_bits_per_measurement": -1.039832,
+      "converging": true,
+      "settled": true,
+      "measurements_to_target": 0
+    },
+    "stationary": {
+      "done": true,
+      "readings": [
+        1e-06,
+        1e-06
+      ]
+    },
+    "success": true
+  },
+  "wall_clock_seconds": 0.000496,
+  "tp4": {
+    "local_run": {
+      "instrument": "thermo_hybrid.HybridThermo.cost_per_bit (TP-4)",
+      "resource": "wall-clock seconds on this VM \u2014 a proxy for compute time, NOT an energy measurement",
+      "wall_clock_seconds": 0.000496,
+      "bits_removed": 2.97095,
+      "energy_joules": "NOT MEASURED",
+      "cost_per_bit_wall_seconds": 0.000167
+    },
+    "scenario_receipts": {
+      "instrument": "thermo_hybrid.HybridThermo.cost_per_bit (TP-4)",
+      "resource": "IBM Quantum runtime units (RU) \u2014 a billing unit, not energy",
+      "cost_total_ru": 0.046392,
+      "bits_removed_exact_field": 1.485475,
+      "bits_removed_metered_miller_madow": 1.489981,
+      "cost_per_bit_ru_exact": 0.03123,
+      "cost_per_bit_ru_metered": 0.031136,
+      "energy_joules": "NOT MEASURED",
+      "energy_note": "no power or energy receipt exists for the hardware run; RU is not an energy unit"
+    }
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "s05-gate-log/v1",
+  "scenario": "c-ws1-fix-batch",
+  "title": "The WS-1 fix batch as a gated work item",
+  "kind": "decision-reconstruction",
+  "label": "DOCUMENTED RECONSTRUCTION from the written record \u2014 not a re-run of the day. Option names, the boundary, and the committed choices are the record's; spread weights are equal (the reconstruction's modelling choice, stated). What is measured is the composed accounting over real decision structure.",
+  "source_of_record": "WS1-REDTEAM-RETURN_v01.md and WS1-FIX-BATCH-2026-12-03.md (expansion goal files); David's Dec 3 order: crash class fixed immediately, the rest queued as the fix batch",
+  "date_of_record": "2026-12-03",
+  "preserved_at": "2026-12-03",
+  "preserved_by": "measurement.py \u2014 S-05 phase 1 harness (Torque)",
+  "inputs": {
+    "findings_in_batch": [
+      "G-04",
+      "B-02",
+      "B-09",
+      "H-03"
+    ],
+    "crash_class_fixed_first": [
+      "G-18",
+      "G-08",
+      "B-03"
+    ],
+    "weights": "equal \u2014 reconstruction modelling choice"
+  },
+  "bridge": null,
+  "gate_ledger": [
+    {
+      "entry_id": "a15d61b902ea4c84846646cf540777c4",
+      "gate_id": "triage-the-findings",
+      "boundary": "ws1-fix-batch-2026-12-03",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "version": 0,
+        "inside": [
+          "all four findings fixed and verified",
+          "blocked on a finding that does not reproduce",
+          "fix every finding now",
+          "fix the crash class now, queue the rest",
+          "fixed with regressions",
+          "queue every finding"
+        ],
+        "outside": [
+          "leave the crash class unfixed"
+        ]
+      },
+      "post_state": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "version": 1,
+        "inside": [
+          "all four findings fixed and verified",
+          "blocked on a finding that does not reproduce",
+          "fix every finding now",
+          "fix the crash class now, queue the rest",
+          "fixed with regressions",
+          "queue every finding"
+        ],
+        "outside": [
+          "leave the crash class unfixed"
+        ]
+      },
+      "committed": "fix the crash class now, queue the rest",
+      "status": "success",
+      "certainty_before": 1.584963,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.584963,
+      "uncertainty_removed": 1.584963,
+      "cost": 1.584963,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    },
+    {
+      "entry_id": "713ff6b79c5740378f445411c77e98f7",
+      "gate_id": "run-the-fix-batch",
+      "boundary": "ws1-fix-batch-2026-12-03",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "version": 1,
+        "inside": [
+          "all four findings fixed and verified",
+          "blocked on a finding that does not reproduce",
+          "fix every finding now",
+          "fix the crash class now, queue the rest",
+          "fixed with regressions",
+          "queue every finding"
+        ],
+        "outside": [
+          "leave the crash class unfixed"
+        ]
+      },
+      "post_state": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "version": 2,
+        "inside": [
+          "all four findings fixed and verified",
+          "blocked on a finding that does not reproduce",
+          "fix every finding now",
+          "fix the crash class now, queue the rest",
+          "fixed with regressions",
+          "queue every finding"
+        ],
+        "outside": [
+          "leave the crash class unfixed"
+        ]
+      },
+      "committed": "all four findings fixed and verified",
+      "status": "success",
+      "certainty_before": 1.584963,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.584963,
+      "uncertainty_removed": 1.584963,
+      "cost": 1.584963,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    }
+  ],
+  "boundary_audit": {
+    "spreads": {
+      "triage-the-findings": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "total": 3,
+        "inside": [
+          "fix the crash class now, queue the rest",
+          "fix every finding now",
+          "queue every finding"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      },
+      "run-the-fix-batch": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "total": 3,
+        "inside": [
+          "all four findings fixed and verified",
+          "fixed with regressions",
+          "blocked on a finding that does not reproduce"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      }
+    },
+    "boundary": {
+      "name": "ws1-fix-batch-2026-12-03",
+      "inside": [
+        "all four findings fixed and verified",
+        "blocked on a finding that does not reproduce",
+        "fix every finding now",
+        "fix the crash class now, queue the rest",
+        "fixed with regressions",
+        "queue every finding"
+      ],
+      "outside": [
+        "leave the crash class unfixed"
+      ],
+      "inside_count": 6,
+      "outside_count": 1,
+      "surprises": 0,
+      "surprises_traced_to_boundary": 0
+    },
+    "surprises": {
+      "boundary": "ws1-fix-batch-2026-12-03",
+      "surprises": 0,
+      "traced_to_boundary": 0,
+      "fraction_traced": null
+    }
+  },
+  "stationary": {
+    "done": true,
+    "readings": [
+      0.0,
+      0.0
+    ]
+  },
+  "certainty_trend": {
+    "readings": 4,
+    "current_bits": 0.0,
+    "slope_bits_per_measurement": -1.109474,
+    "converging": true,
+    "settled": true,
+    "measurements_to_target": 0
+  },
+  "metered_removals": {
+    "triage-the-findings": 1.584963,
+    "run-the-fix-batch": 1.584963
+  },
+  "total_uncertainty_removed": 3.169926,
+  "composed_success": true,
+  "composed_report": {
+    "boundary": "ws1-fix-batch-2026-12-03",
+    "boundary_version": 2,
+    "crossings": [
+      {
+        "entry_id": "a15d61b902ea4c84846646cf540777c4",
+        "gate_id": "triage-the-findings",
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "ws1-fix-batch-2026-12-03",
+          "version": 0,
+          "inside": [
+            "all four findings fixed and verified",
+            "blocked on a finding that does not reproduce",
+            "fix every finding now",
+            "fix the crash class now, queue the rest",
+            "fixed with regressions",
+            "queue every finding"
+          ],
+          "outside": [
+            "leave the crash class unfixed"
+          ]
+        },
+        "post_state": {
+          "boundary": "ws1-fix-batch-2026-12-03",
+          "version": 1,
+          "inside": [
+            "all four findings fixed and verified",
+            "blocked on a finding that does not reproduce",
+            "fix every finding now",
+            "fix the crash class now, queue the rest",
+            "fixed with regressions",
+            "queue every finding"
+          ],
+          "outside": [
+            "leave the crash class unfixed"
+          ]
+        },
+        "committed": "fix the crash class now, queue the rest",
+        "status": "success",
+        "certainty_before": 1.584963,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.584963,
+        "uncertainty_removed": 1.584963,
+        "cost": 1.584963,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      },
+      {
+        "entry_id": "713ff6b79c5740378f445411c77e98f7",
+        "gate_id": "run-the-fix-batch",
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "ws1-fix-batch-2026-12-03",
+          "version": 1,
+          "inside": [
+            "all four findings fixed and verified",
+            "blocked on a finding that does not reproduce",
+            "fix every finding now",
+            "fix the crash class now, queue the rest",
+            "fixed with regressions",
+            "queue every finding"
+          ],
+          "outside": [
+            "leave the crash class unfixed"
+          ]
+        },
+        "post_state": {
+          "boundary": "ws1-fix-batch-2026-12-03",
+          "version": 2,
+          "inside": [
+            "all four findings fixed and verified",
+            "blocked on a finding that does not reproduce",
+            "fix every finding now",
+            "fix the crash class now, queue the rest",
+            "fixed with regressions",
+            "queue every finding"
+          ],
+          "outside": [
+            "leave the crash class unfixed"
+          ]
+        },
+        "committed": "all four findings fixed and verified",
+        "status": "success",
+        "certainty_before": 1.584963,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.584963,
+        "uncertainty_removed": 1.584963,
+        "cost": 1.584963,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      }
+    ],
+    "failures": [],
+    "missing_gates": [],
+    "boundary_audit": {
+      "spreads": {
+        "triage-the-findings": {
+          "boundary": "ws1-fix-batch-2026-12-03",
+          "total": 3,
+          "inside": [
+            "fix the crash class now, queue the rest",
+            "fix every finding now",
+            "queue every finding"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        },
+        "run-the-fix-batch": {
+          "boundary": "ws1-fix-batch-2026-12-03",
+          "total": 3,
+          "inside": [
+            "all four findings fixed and verified",
+            "fixed with regressions",
+            "blocked on a finding that does not reproduce"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        }
+      },
+      "boundary": {
+        "name": "ws1-fix-batch-2026-12-03",
+        "inside": [
+          "all four findings fixed and verified",
+          "blocked on a finding that does not reproduce",
+          "fix every finding now",
+          "fix the crash class now, queue the rest",
+          "fixed with regressions",
+          "queue every finding"
+        ],
+        "outside": [
+          "leave the crash class unfixed"
+        ],
+        "inside_count": 6,
+        "outside_count": 1,
+        "surprises": 0,
+        "surprises_traced_to_boundary": 0
+      },
+      "surprises": {
+        "boundary": "ws1-fix-batch-2026-12-03",
+        "surprises": 0,
+        "traced_to_boundary": 0,
+        "fraction_traced": null
+      }
+    },
+    "total_uncertainty_removed": 3.169926,
+    "total_cost": 3.169926,
+    "certainty_trend": {
+      "readings": 4,
+      "current_bits": 0.0,
+      "slope_bits_per_measurement": -1.109474,
+      "converging": true,
+      "settled": true,
+      "measurements_to_target": 0
+    },
+    "stationary": {
+      "done": true,
+      "readings": [
+        0.0,
+        0.0
+      ]
+    },
+    "success": true
+  },
+  "wall_clock_seconds": 0.000528,
+  "tp4": {
+    "local_run": {
+      "instrument": "thermo_hybrid.HybridThermo.cost_per_bit (TP-4)",
+      "resource": "wall-clock seconds on this VM \u2014 a proxy for compute time, NOT an energy measurement",
+      "wall_clock_seconds": 0.000528,
+      "bits_removed": 3.169926,
+      "energy_joules": "NOT MEASURED",
+      "cost_per_bit_wall_seconds": 0.000167
+    },
+    "scenario_receipts": {
+      "resource": "IBM Quantum runtime units (RU)",
+      "cost_ru": 0.0,
+      "note": "a classical-bench work item: no hardware was spent; the only cost on the record is wall-clock, carried in the run's TP-4 line",
+      "energy_joules": "NOT MEASURED"
+    }
+  }
+}

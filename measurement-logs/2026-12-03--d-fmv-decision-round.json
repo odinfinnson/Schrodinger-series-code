@@ -1,0 +1,725 @@
+{
+  "schema": "s05-gate-log/v1",
+  "scenario": "d-fmv-decision-round",
+  "title": "The FMV decision round: four rulings, one boundary",
+  "kind": "decision-reconstruction",
+  "label": "DOCUMENTED RECONSTRUCTION from the written record \u2014 David's four button-tap rulings of Dec 3, with the D2 publication chain as the boundary's outside: publishing prices was never inside the round. Weights are equal (reconstruction modelling choice, stated); options and commitments are the record's.",
+  "source_of_record": "DECISION-2026-12-03-FMV-KIT-FLOOR.md, DECISION-2026-12-03-FMV-TRIO-RESCOPE.md, DECISION-2026-12-03-FMV-BUNDLE-FLOOR.md, DECISION-2026-12-03-FMV-BETA-POOL.md (monetization goal files)",
+  "date_of_record": "2026-12-03",
+  "preserved_at": "2026-12-03",
+  "preserved_by": "measurement.py \u2014 S-05 phase 1 harness (Torque)",
+  "inputs": {
+    "rulings": [
+      "kit floor $19",
+      "trio re-scope",
+      "bundle floor $99",
+      "beta pool: kit buyers only"
+    ],
+    "weights": "equal \u2014 reconstruction modelling choice"
+  },
+  "bridge": null,
+  "gate_ledger": [
+    {
+      "entry_id": "3853b5da36374475b31c3d6141c9e220",
+      "gate_id": "kit-floor",
+      "boundary": "fmv-decision-round-2026-12-03",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 0,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "post_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 1,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "committed": "kit floor $19 (Gemini)",
+      "status": "success",
+      "certainty_before": 1.584963,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.584963,
+      "uncertainty_removed": 1.584963,
+      "cost": 1.584963,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    },
+    {
+      "entry_id": "7507336859434b9c9a2d816d83207ae7",
+      "gate_id": "trio-scope",
+      "boundary": "fmv-decision-round-2026-12-03",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 1,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "post_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 2,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "committed": "re-scope the trio",
+      "status": "success",
+      "certainty_before": 1.584963,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.584963,
+      "uncertainty_removed": 1.584963,
+      "cost": 1.584963,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    },
+    {
+      "entry_id": "5e4c05002f9f486dad20e0b0e22b159c",
+      "gate_id": "bundle-floor",
+      "boundary": "fmv-decision-round-2026-12-03",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 2,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "post_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 3,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "committed": "bundle floor $99",
+      "status": "success",
+      "certainty_before": 1.0,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.0,
+      "uncertainty_removed": 1.0,
+      "cost": 1.0,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    },
+    {
+      "entry_id": "a3c0e435c95242f6993daaa190f394c1",
+      "gate_id": "beta-pool",
+      "boundary": "fmv-decision-round-2026-12-03",
+      "attempt": 1,
+      "pre_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 3,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "post_state": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "version": 4,
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ]
+      },
+      "committed": "beta pool: kit buyers only",
+      "status": "success",
+      "certainty_before": 1.0,
+      "certainty_after": 0.0,
+      "certainty_delta": -1.0,
+      "uncertainty_removed": 1.0,
+      "cost": 1.0,
+      "cost_allocation": "whole-to-crossing-gate",
+      "theatre": false,
+      "vet_inside": true,
+      "detail": ""
+    }
+  ],
+  "boundary_audit": {
+    "spreads": {
+      "kit-floor": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "total": 3,
+        "inside": [
+          "kit floor $29 as written",
+          "kit floor $19 (Gemini)",
+          "kit floor conditional (Copilot)"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      },
+      "trio-scope": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "total": 3,
+        "inside": [
+          "disclose the overlap",
+          "re-scope the trio",
+          "disclose and state bundle inclusion"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      },
+      "bundle-floor": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "total": 2,
+        "inside": [
+          "bundle floor $129",
+          "bundle floor $99"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      },
+      "beta-pool": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "total": 2,
+        "inside": [
+          "beta pool: kit buyers only",
+          "beta pool: invited pilot testers"
+        ],
+        "outside": [],
+        "unnamed": [],
+        "fully_inside": true,
+        "trustworthy": true,
+        "probability_inside": 1.0,
+        "probability_outside": 0.0,
+        "probability_unnamed": 0.0,
+        "probability_undefined": 0.0
+      }
+    },
+    "boundary": {
+      "name": "fmv-decision-round-2026-12-03",
+      "inside": [
+        "beta pool: invited pilot testers",
+        "beta pool: kit buyers only",
+        "bundle floor $129",
+        "bundle floor $99",
+        "disclose and state bundle inclusion",
+        "disclose the overlap",
+        "kit floor $19 (Gemini)",
+        "kit floor $29 as written",
+        "kit floor conditional (Copilot)",
+        "re-scope the trio"
+      ],
+      "outside": [
+        "publish the rate card now"
+      ],
+      "inside_count": 10,
+      "outside_count": 1,
+      "surprises": 0,
+      "surprises_traced_to_boundary": 0
+    },
+    "surprises": {
+      "boundary": "fmv-decision-round-2026-12-03",
+      "surprises": 0,
+      "traced_to_boundary": 0,
+      "fraction_traced": null
+    }
+  },
+  "stationary": {
+    "done": true,
+    "readings": [
+      0.0,
+      0.0
+    ]
+  },
+  "certainty_trend": {
+    "readings": 6,
+    "current_bits": 0.0,
+    "slope_bits_per_measurement": -1.074415,
+    "converging": true,
+    "settled": true,
+    "measurements_to_target": 0
+  },
+  "metered_removals": {
+    "kit-floor": 1.584963,
+    "trio-scope": 1.584963,
+    "bundle-floor": 1.0,
+    "beta-pool": 1.0
+  },
+  "total_uncertainty_removed": 5.169926,
+  "composed_success": true,
+  "composed_report": {
+    "boundary": "fmv-decision-round-2026-12-03",
+    "boundary_version": 4,
+    "crossings": [
+      {
+        "entry_id": "3853b5da36374475b31c3d6141c9e220",
+        "gate_id": "kit-floor",
+        "boundary": "fmv-decision-round-2026-12-03",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 0,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "post_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 1,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "committed": "kit floor $19 (Gemini)",
+        "status": "success",
+        "certainty_before": 1.584963,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.584963,
+        "uncertainty_removed": 1.584963,
+        "cost": 1.584963,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      },
+      {
+        "entry_id": "7507336859434b9c9a2d816d83207ae7",
+        "gate_id": "trio-scope",
+        "boundary": "fmv-decision-round-2026-12-03",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 1,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "post_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 2,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "committed": "re-scope the trio",
+        "status": "success",
+        "certainty_before": 1.584963,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.584963,
+        "uncertainty_removed": 1.584963,
+        "cost": 1.584963,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      },
+      {
+        "entry_id": "5e4c05002f9f486dad20e0b0e22b159c",
+        "gate_id": "bundle-floor",
+        "boundary": "fmv-decision-round-2026-12-03",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 2,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "post_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 3,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "committed": "bundle floor $99",
+        "status": "success",
+        "certainty_before": 1.0,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.0,
+        "uncertainty_removed": 1.0,
+        "cost": 1.0,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      },
+      {
+        "entry_id": "a3c0e435c95242f6993daaa190f394c1",
+        "gate_id": "beta-pool",
+        "boundary": "fmv-decision-round-2026-12-03",
+        "attempt": 1,
+        "pre_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 3,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "post_state": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "version": 4,
+          "inside": [
+            "beta pool: invited pilot testers",
+            "beta pool: kit buyers only",
+            "bundle floor $129",
+            "bundle floor $99",
+            "disclose and state bundle inclusion",
+            "disclose the overlap",
+            "kit floor $19 (Gemini)",
+            "kit floor $29 as written",
+            "kit floor conditional (Copilot)",
+            "re-scope the trio"
+          ],
+          "outside": [
+            "publish the rate card now"
+          ]
+        },
+        "committed": "beta pool: kit buyers only",
+        "status": "success",
+        "certainty_before": 1.0,
+        "certainty_after": 0.0,
+        "certainty_delta": -1.0,
+        "uncertainty_removed": 1.0,
+        "cost": 1.0,
+        "cost_allocation": "whole-to-crossing-gate",
+        "theatre": false,
+        "vet_inside": true,
+        "detail": ""
+      }
+    ],
+    "failures": [],
+    "missing_gates": [],
+    "boundary_audit": {
+      "spreads": {
+        "kit-floor": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "total": 3,
+          "inside": [
+            "kit floor $29 as written",
+            "kit floor $19 (Gemini)",
+            "kit floor conditional (Copilot)"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        },
+        "trio-scope": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "total": 3,
+          "inside": [
+            "disclose the overlap",
+            "re-scope the trio",
+            "disclose and state bundle inclusion"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        },
+        "bundle-floor": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "total": 2,
+          "inside": [
+            "bundle floor $129",
+            "bundle floor $99"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        },
+        "beta-pool": {
+          "boundary": "fmv-decision-round-2026-12-03",
+          "total": 2,
+          "inside": [
+            "beta pool: kit buyers only",
+            "beta pool: invited pilot testers"
+          ],
+          "outside": [],
+          "unnamed": [],
+          "fully_inside": true,
+          "trustworthy": true,
+          "probability_inside": 1.0,
+          "probability_outside": 0.0,
+          "probability_unnamed": 0.0,
+          "probability_undefined": 0.0
+        }
+      },
+      "boundary": {
+        "name": "fmv-decision-round-2026-12-03",
+        "inside": [
+          "beta pool: invited pilot testers",
+          "beta pool: kit buyers only",
+          "bundle floor $129",
+          "bundle floor $99",
+          "disclose and state bundle inclusion",
+          "disclose the overlap",
+          "kit floor $19 (Gemini)",
+          "kit floor $29 as written",
+          "kit floor conditional (Copilot)",
+          "re-scope the trio"
+        ],
+        "outside": [
+          "publish the rate card now"
+        ],
+        "inside_count": 10,
+        "outside_count": 1,
+        "surprises": 0,
+        "surprises_traced_to_boundary": 0
+      },
+      "surprises": {
+        "boundary": "fmv-decision-round-2026-12-03",
+        "surprises": 0,
+        "traced_to_boundary": 0,
+        "fraction_traced": null
+      }
+    },
+    "total_uncertainty_removed": 5.169926,
+    "total_cost": 5.169926,
+    "certainty_trend": {
+      "readings": 6,
+      "current_bits": 0.0,
+      "slope_bits_per_measurement": -1.074415,
+      "converging": true,
+      "settled": true,
+      "measurements_to_target": 0
+    },
+    "stationary": {
+      "done": true,
+      "readings": [
+        0.0,
+        0.0
+      ]
+    },
+    "success": true
+  },
+  "wall_clock_seconds": 0.000454,
+  "tp4": {
+    "local_run": {
+      "instrument": "thermo_hybrid.HybridThermo.cost_per_bit (TP-4)",
+      "resource": "wall-clock seconds on this VM \u2014 a proxy for compute time, NOT an energy measurement",
+      "wall_clock_seconds": 0.000454,
+      "bits_removed": 5.169926,
+      "energy_joules": "NOT MEASURED",
+      "cost_per_bit_wall_seconds": 8.8e-05
+    },
+    "scenario_receipts": {
+      "resource": "IBM Quantum runtime units (RU)",
+      "cost_ru": 0.0,
+      "note": "a decision round, not a bench run: no hardware was spent; the only cost on the record is wall-clock, carried in the run's TP-4 line",
+      "energy_joules": "NOT MEASURED"
+    }
+  }
+}

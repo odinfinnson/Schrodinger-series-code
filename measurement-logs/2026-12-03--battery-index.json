@@ -1,0 +1,32 @@
+{
+  "schema": "s05-gate-log/v1",
+  "battery": "s05-phase-1",
+  "date": "2026-12-03",
+  "scenarios": [
+    {
+      "scenario": "a-ibm-gate-two-benches",
+      "file": "2026-12-03--a-ibm-gate-two-benches.json",
+      "composed_success": true,
+      "total_uncertainty_removed": 2.97095
+    },
+    {
+      "scenario": "b-ibm-morning-runs",
+      "file": "2026-12-03--b-ibm-morning-runs.json",
+      "composed_success": true,
+      "total_uncertainty_removed": 1.393712
+    },
+    {
+      "scenario": "c-ws1-fix-batch",
+      "file": "2026-12-03--c-ws1-fix-batch.json",
+      "composed_success": true,
+      "total_uncertainty_removed": 3.169926
+    },
+    {
+      "scenario": "d-fmv-decision-round",
+      "file": "2026-12-03--d-fmv-decision-round.json",
+      "composed_success": true,
+      "total_uncertainty_removed": 5.169926
+    }
+  ],
+  "all_composed_success": true
+}

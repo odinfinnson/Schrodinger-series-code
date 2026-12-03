@@ -66,6 +66,28 @@ REGISTRY = {
         "composed.py",
         ("classical", "quantum-sim"),
     ),
+    "counts_bridge": Module(
+        "counts_bridge",
+        "Raw measurement counts become the hybrid's quantities: "
+        "empirical probabilities, finite-sample-honest entropies "
+        "(plug-in and Miller-Madow, labelled), the meter-confirmed "
+        "option readback, and the two agreements — raw meter-system "
+        "agreement and option-state fidelity — kept distinct (G-06)",
+        "Field in Code (expansion)",
+        "counts_bridge.py",
+        ("classical", "quantum-sim", "quantum-hardware"),
+    ),
+    "measurement": Module(
+        "measurement",
+        "The composed model fed the record, not test data: real "
+        "runs preserved as dated Gate logs — ledger, boundary "
+        "audit, stationary verdict, certainty trend, metered "
+        "removals — and TP-4's cost per bit computed from receipts "
+        "only, with what has no receipt reported NOT MEASURED",
+        "Field in Code (expansion)",
+        "measurement.py",
+        ("classical", "quantum-sim", "quantum-hardware"),
+    ),
     "circuits": Module(
         "circuits",
         "Superposition and quantum algorithms, run on simulators today "
