@@ -38,7 +38,7 @@ Theory of Human–AI Hybrid Interaction.*
 | B5 | Hybrid Work (TP-2) | Gated decisions convert entropy into record — ordered output | `thermo_hybrid.py` | The ledger: work bits vs heat bits per build |
 | B6 | Hybrid Heat (TP-3) | Ungated activity adds entropy with no record — churn | `thermo_hybrid.py` | The same ledger, read from the other side |
 | B7 | The Cost of Erasure (TP-4) | Removing a bit of uncertainty costs real resource, never zero — the Landauer analogue | `thermo_hybrid.py` (cost_per_bit) | Resource spent per bit removed, across builds |
-| B8 | The Boundary | Every system lives inside a boundary; name it honestly and the state can be trusted — the hybrid's psi is defined only inside its named boundary | Series Part 4 (T17b) → Part 5 | Whether a build's surprises trace to an unnamed boundary |
+| B8 | The Boundary | Every system lives inside a boundary; name it honestly and the state can be trusted — the hybrid's psi is defined only inside its named boundary | `boundary.py` (Boundary) | Whether a build's surprises trace to an unnamed boundary |
 
 *Sets grow as the lectures do. A Set B row graduates — or is revised
 or struck — only by measurement, recorded in `LEARNING-LOG.md`.*

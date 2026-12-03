@@ -45,6 +45,16 @@ REGISTRY = {
         "hybrid.py",
         ("classical",),
     ),
+    "boundary": Module(
+        "boundary",
+        "Every system lives inside a named boundary; name it "
+        "honestly and the state can be trusted — psi is defined "
+        "only inside its named boundary, and what was never named "
+        "is classified unnamed, never assumed outside",
+        "Schrödinger Series, Part 4 (our theory)",
+        "boundary.py",
+        ("classical",),
+    ),
     "circuits": Module(
         "circuits",
         "Superposition and quantum algorithms, run on simulators today "

@@ -1,0 +1,17 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+qreg sys[2];
+qreg meter[2];
+creg out[4];
+u3(0.6590580358264089,0,0) sys[0];
+u3(2.214297435588181,0,-pi) sys[1];
+cx sys[1],sys[0];
+u3(-0.6590580358264089,0,0) sys[0];
+cx sys[1],sys[0];
+u3(pi,0,pi) sys[1];
+cx sys[0],meter[0];
+cx sys[1],meter[1];
+measure sys[0] -> out[0];
+measure sys[1] -> out[1];
+measure meter[0] -> out[2];
+measure meter[1] -> out[3];
