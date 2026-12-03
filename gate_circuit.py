@@ -170,7 +170,12 @@ class QuantumGate:
         kwargs = {"shots": shots}
         if seed is not None:
             kwargs["seed_simulator"] = seed
-        return sim.run(self.circuit, **kwargs).result().get_counts()
+        # Transpile for the simulator: the preparation tree emits
+        # multi-controlled rotations (ccry and wider) that Aer cannot
+        # run as named instructions — at 5+ options the raw circuit
+        # died with 'unknown instruction: ccry' (WS-1 red team, G-18).
+        # Decomposition preserves the prepared state exactly.
+        return sim.run(transpile(self.circuit, sim), **kwargs).result().get_counts()
 
     def decide(self, seed: int | None = None) -> dict:
         """One shot — one decision. Same dict shape as hybrid.Gate.decide,
@@ -178,16 +183,23 @@ class QuantumGate:
         counts = self._run(shots=1, seed=seed)
         (key, _), = counts.items()
         system_index, meter_index = _indices(key, self.n_sys)
-        committed = self.options[system_index]
+        # A register can hold more states than there are options; on
+        # noisy hardware a shot can land on a state that names no
+        # option. Record that honestly (committed None, noise_state
+        # set) instead of crashing on the index (WS-1 red team, G-08).
+        noise_state = system_index >= len(self.options)
+        committed = None if noise_state else self.options[system_index]
         removed = self.before - 0.0  # one committed state carries no spread
         return {
             "committed": committed,
+            "noise_state": noise_state,
             "uncertainty_before": round(self.before, 6),
             "uncertainty_after": 0.0,
             "uncertainty_removed": round(removed, 6),
             "theatre": removed == 0.0,  # a gate that removes none
             "metered": self.metered,
-            "meter_recorded": self.options[meter_index] if self.metered else None,
+            "meter_recorded": (self.options[meter_index]
+                               if meter_index < len(self.options) else None) if self.metered else None,
             "meter_agrees": (system_index == meter_index) if self.metered else False,
         }
 

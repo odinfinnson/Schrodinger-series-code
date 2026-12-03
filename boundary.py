@@ -69,6 +69,12 @@ class Boundary:
         # cannot be constructed, let alone trusted.
         assert isinstance(name, str) and name.strip(), \
             "a boundary must be named (B8)"
+        # Names arrive as an iterable OF names. A bare string is one
+        # name, not a collection of them — iterating it would declare
+        # every character inside (WS-1 red team, B-03). Refuse it.
+        if isinstance(inside, (str, bytes)) or isinstance(outside, (str, bytes)):
+            raise TypeError(
+                "inside/outside must be iterables of names, not a single string")
         inside = list(dict.fromkeys(inside))
         outside = list(dict.fromkeys(outside))
         overlap = set(inside) & set(outside)

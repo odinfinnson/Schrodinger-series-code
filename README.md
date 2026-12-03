@@ -79,10 +79,11 @@ learning. Commercial use requires a commercial licence from Alpha 2
 Omega AI Systems, agreed in writing before the use starts.
 
 A commercial licence comes in two shapes, your choice, agreed in
-writing either way: **a one-time flat fee** — you pay once and the
-licence covers the use we agreed — or **royalty terms** — a percentage
-of the revenue your product or service earns using the code, with
-sales reporting and audit rights so both sides can check the number.
+writing either way: **an annual flat fee** — a yearly fee and the
+licence covers the use we agreed — or **royalty terms with an annual
+minimum** — a percentage of the revenue your product or service earns
+using the code, with an annual minimum, sales reporting and audit
+rights so both sides can check the number.
 No per-seat metering under either shape. Pricing is per case until a
 rate card exists.
 [RATE CARD: to be set by David]
