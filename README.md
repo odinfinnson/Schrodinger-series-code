@@ -64,6 +64,37 @@ to AI energy infrastructure and human–AI team management:
   kept as a ledger that must balance.
 * `modules.py` — the registry: every module behind one standard plug.
 
+## Licensing
+
+Two doors, same code.
+
+**Learning — free.** Read it, run it, check our work. That is what this
+repo is published for, and it stays free under the terms in `LICENSE`.
+No permission needed, no fee, no catch.
+
+**Commercial use — licensed.** Using this code, in whole or in part, in
+a product or service offered to third parties is commercial use. So is
+running it inside a business's operations for anything beyond personal
+learning. Commercial use requires a commercial licence from Alpha 2
+Omega AI Systems, agreed in writing before the use starts.
+
+A commercial licence comes in two shapes, your choice, agreed in
+writing either way: **a one-time flat fee** — you pay once and the
+licence covers the use we agreed — or **royalty terms** — a percentage
+of the revenue your product or service earns using the code, with
+sales reporting and audit rights so both sides can check the number.
+No per-seat metering under either shape. Pricing is per case until a
+rate card exists.
+[RATE CARD: to be set by David]
+
+To ask: david@odinfinnson.com. Say what you want to build with it and
+we will give you a straight answer and a number.
+
+The physics is everyone's — Schrödinger, Born, and Deutsch & Jozsa are
+the published record, as `LICENSE` says. This section covers our code
+and our constructs (the Gate, the Stationary Check, the Option Spread),
+not nature.
+
 ## Ownership
 
 Copyright © 2026 **Alpha 2 Omega AI Systems** (David Hansen). The code is

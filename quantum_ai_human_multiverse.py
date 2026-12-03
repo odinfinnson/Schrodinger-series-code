@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Alpha 2 Omega AI Systems — see LICENSE.
 """QuantumAIhumanMultiverse — the full rewrite (2026-11-14).
 
 David's 2025 construct (Google AI Studio file "Elder Futhark AI Model",

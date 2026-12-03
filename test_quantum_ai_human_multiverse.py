@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Alpha 2 Omega AI Systems — see LICENSE.
 """Tests for quantum_ai_human_multiverse.py (stdlib unittest).
 
 Every test asserts a real property or a recorded verified value.
