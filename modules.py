@@ -88,6 +88,30 @@ REGISTRY = {
         "measurement.py",
         ("classical", "quantum-sim", "quantum-hardware"),
     ),
+    "poisson": Module(
+        "poisson",
+        "The Poisson equation solved by a quantum circuit: phase "
+        "estimation writes the sine spectrum into a register, "
+        "controlled rotations invert the estimated eigenvalues, and "
+        "the solution is read off the postselected register — "
+        "Cao et al. (2013), built and tested here at N = 4 against "
+        "the classical solve of the same system",
+        "Schrödinger Series, Part 5 (finale research)",
+        "poisson_circuit.py",
+        ("quantum-sim",),
+    ),
+    "schrodinger_poisson": Module(
+        "schrodinger_poisson",
+        "The coupled Schrödinger–Poisson loop with the quantum "
+        "Poisson circuit inside it: a confined electron's density "
+        "sources the very potential that confines it, iterated to "
+        "self-consistency and scored against the fully classical "
+        "loop on the identical model — the quantum fixed point "
+        "carries the circuit's measured quantisation offset",
+        "Schrödinger Series, Part 5 (finale research)",
+        "schrodinger_poisson.py",
+        ("classical", "quantum-sim"),
+    ),
     "circuits": Module(
         "circuits",
         "Superposition and quantum algorithms, run on simulators today "

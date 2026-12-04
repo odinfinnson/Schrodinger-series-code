@@ -1,0 +1,12 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+bit[2] out;
+qubit _qubit0;
+qubit _qubit1;
+ry(pi/2) _qubit1;
+x _qubit1;
+cry(-4.227023426630523) _qubit1, _qubit0;
+x _qubit1;
+cry(-5.197754534138857) _qubit1, _qubit0;
+out[0] = measure _qubit0;
+out[1] = measure _qubit1;
